@@ -66,7 +66,7 @@ description: "Lista de tarefas para implementação da feature Reserva de Slot d
 
 ## Phase 3: User Story 1 — Reserva bem-sucedida de slot (Priority: P1) 🎯 MVP
 
-**Objetivo**: Paciente escolhe slot disponível, sistema aplica soft lock de 15 minutos e permite confirmação dentro do prazo
+**Objetivo**: Paciente escolhe slot disponível, sistema aplica soft lock de 10 minutos e permite confirmação dentro do prazo
 
 **Independent Test**: Criar slot disponível → POST /api/v1/reservations → verificar status 201 com `reserved_until` = agora + 15min → POST /api/v1/reservations/:id/confirm → verificar status 200 com `status: "confirmed"` → verificar slot indisponível para segunda reserva
 

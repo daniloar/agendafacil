@@ -21,7 +21,7 @@
 UPDATE slots
 SET    status         = 'reserved',
        patient_id     = @patient_id,
-       reserved_until = NOW() + INTERVAL '15 minutes',
+       reserved_until = NOW() + INTERVAL '10 minutes',
        updated_at     = NOW()
 WHERE  id     = @slot_id
   AND  status = 'available'
@@ -78,7 +78,7 @@ slog.DebugContext(ctx, "reserve_attempt",
 
 **Decisão**: Goroutine única com `time.NewTicker(30s)`, lifecycle amarrado ao `context.Context` do servidor.
 
-**Justificativa**: Ticker de 30s garante liberação dentro de 60s (SC-003: `reserved_until` de 15 min + até 30s de lag do ticker = máximo 15min30s). Goroutine com ctx cancelável é idiomático Go, sem dependência externa, zero overhead operacional.
+**Justificativa**: Ticker de 30s garante liberação dentro de 60s (SC-003: `reserved_until` de 10 min + até 30s de lag do ticker = máximo 15min30s). Goroutine com ctx cancelável é idiomático Go, sem dependência externa, zero overhead operacional.
 
 **Alternativas consideradas**:
 - Worker externo (cron, Celery-like) — over-engineering para este escopo; introduz novo componente (viola Constituição IV).

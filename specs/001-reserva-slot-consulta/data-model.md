@@ -39,13 +39,13 @@ CREATE INDEX idx_slots_expired_reserved
 **Transições de estado**:
 ```
 available → reserved    (TryReserve: UPDATE atômico)
-reserved  → confirmed   (ConfirmReservation: dentro de 15 min)
+reserved  → confirmed   (ConfirmReservation: dentro de 10 min)
 reserved  → available   (ExpirationJob: reserved_until < now)
 ```
 
 **Invariantes**:
 - `patient_id` e `reserved_until` DEVEM ser NULL quando `status = 'available'`.
-- `reserved_until` DEVE ser `starts_at - created_at + 15 min` quando `status = 'reserved'`.
+- `reserved_until` DEVE ser `starts_at - created_at + 10 min` quando `status = 'reserved'`.
 - Um médico NUNCA pode ter dois slots `confirmed` com intervalos sobrepostos (CONSTRAINT gist).
 
 ---
@@ -140,7 +140,7 @@ var (
 | Campo | Regra |
 |-------|-------|
 | `starts_at` | < `ends_at`; UTC |
-| `reserved_until` | `time.Now().UTC() + 15min`; UTC |
+| `reserved_until` | `time.Now().UTC() + 10min`; UTC |
 | `status` | enum: `available`, `reserved`, `confirmed` |
 | `doctor_id` / `patient_id` | UUID válido; não nulo |
 | Todos os timestamps | UTC (`TIMESTAMPTZ` no banco, `.UTC()` em Go) |

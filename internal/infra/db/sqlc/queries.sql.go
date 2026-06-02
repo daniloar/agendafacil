@@ -222,7 +222,7 @@ const tryReserveSlot = `-- name: TryReserveSlot :one
 UPDATE slots
 SET    status         = 'reserved',
        patient_id     = $1,
-       reserved_until = NOW() + INTERVAL '15 minutes',
+       reserved_until = NOW() + INTERVAL '10 minutes',
        updated_at     = NOW()
 WHERE  id     = $2
   AND  status = 'available'

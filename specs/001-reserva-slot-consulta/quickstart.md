@@ -59,7 +59,7 @@ curl -X POST http://localhost:8080/api/v1/reservations \
   -H "Content-Type: application/json" \
   -d '{"slot_id":"<uuid>","patient_id":"<uuid>"}'
 
-# 3. Confirmar reserva (dentro de 15 min)
+# 3. Confirmar reserva (dentro de 10 min)
 curl -X POST http://localhost:8080/api/v1/reservations/<slot_id>/confirm
 ```
 

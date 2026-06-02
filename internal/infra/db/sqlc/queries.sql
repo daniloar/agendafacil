@@ -2,7 +2,7 @@
 UPDATE slots
 SET    status         = 'reserved',
        patient_id     = @patient_id,
-       reserved_until = NOW() + INTERVAL '15 minutes',
+       reserved_until = NOW() + INTERVAL '10 minutes',
        updated_at     = NOW()
 WHERE  id     = @id
   AND  status = 'available'

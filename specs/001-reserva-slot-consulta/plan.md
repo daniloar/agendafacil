@@ -6,7 +6,7 @@
 
 ## Resumo
 
-Implementar reserva de slot de consulta com soft lock de 15 minutos via UPDATE atômico no PostgreSQL. Inclui job de expiração automática (goroutine + ticker 30s), retry inteligente com checagem de `reserved_until`, fila de espera persistida em PostgreSQL, e Clean Architecture com camadas handler → usecase → repository.
+Implementar reserva de slot de consulta com soft lock de 10 minutos via UPDATE atômico no PostgreSQL. Inclui job de expiração automática (goroutine + ticker 30s), retry inteligente com checagem de `reserved_until`, fila de espera persistida em PostgreSQL, e Clean Architecture com camadas handler → usecase → repository.
 
 ## Contexto Técnico
 
@@ -143,7 +143,7 @@ tests/
 UPDATE slots
 SET    status         = 'reserved',
        patient_id     = $1,
-       reserved_until = NOW() + INTERVAL '15 minutes',
+       reserved_until = NOW() + INTERVAL '10 minutes',
        updated_at     = NOW()
 WHERE  id     = $2
   AND  status = 'available'

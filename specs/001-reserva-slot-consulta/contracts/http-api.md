@@ -10,7 +10,7 @@ Todos os timestamps em ISO 8601 UTC (`2026-05-27T14:00:00Z`).
 
 ## POST /reservations
 
-Reserva um slot por 15 minutos (soft lock).
+Reserva um slot por 10 minutos (soft lock).
 
 **Request**:
 ```json
@@ -59,7 +59,7 @@ Reserva um slot por 15 minutos (soft lock).
 
 ## POST /reservations/:id/confirm
 
-Confirma uma reserva dentro do prazo de 15 minutos.
+Confirma uma reserva dentro do prazo de 10 minutos.
 
 **Path params**: `id` — UUID da reserva (= slot_id)
 
@@ -125,7 +125,7 @@ Lista slots disponíveis de um médico para uma data.
 | HTTP | `error` key | Situação |
 |------|-------------|----------|
 | 409 | `slot_unavailable` | Slot já reservado/confirmado |
-| 410 | `reservation_expired` | Prazo de 15 min expirou |
+| 410 | `reservation_expired` | Prazo de 10 min expirou |
 | 404 | `slot_not_found` | Slot não existe |
 | 404 | `reservation_not_found` | Reserva não existe |
 | 422 | `validation_error` | Payload inválido |
